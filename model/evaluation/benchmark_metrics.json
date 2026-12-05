@@ -1,0 +1,264 @@
+{
+  "cv_scheme": "5-fold StratifiedGroupKFold (corporate ownership clusters)",
+  "n_nodes": 116,
+  "n_edges": 1067,
+  "n_pos": 21,
+  "tau_empirical": 0.181034,
+  "tau_ttc": 0.02,
+  "selected_architecture": "SupplyChainRGCN",
+  "models": {
+    "LogisticRegression": {
+      "model": "LogisticRegression",
+      "cv_scheme": "5-fold StratifiedGroupKFold",
+      "n_nodes": 116,
+      "n_pos": 21,
+      "tau_empirical": 0.181034,
+      "tau_ttc": 0.02,
+      "ROC-AUC": 0.881203,
+      "AUC-ROC": 0.881203,
+      "PR-AUC": 0.813517,
+      "F1-Score": 0.75,
+      "F1-at-tau": 0.75,
+      "Precision": 0.789474,
+      "Recall": 0.714286,
+      "Brier": 0.06544,
+      "ECE": 0.058343,
+      "mean_p_distress": 0.187825,
+      "mean_pd_ttc": 0.061194,
+      "uncalibrated_oof": {
+        "roc_auc": 0.887719,
+        "pr_auc": 0.815872,
+        "f1": 0.755556,
+        "precision": 0.708333,
+        "recall": 0.809524,
+        "brier": 0.083473,
+        "nll": 0.30606,
+        "ece": 0.110627,
+        "mean_pred_prob": 0.272817,
+        "mean_abs_cal_gap": 0.091782
+      },
+      "calibrated_oof": {
+        "roc_auc": 0.881203,
+        "pr_auc": 0.813517,
+        "f1": 0.75,
+        "precision": 0.789474,
+        "recall": 0.714286,
+        "brier": 0.06544,
+        "nll": 0.257182,
+        "ece": 0.058343,
+        "mean_pred_prob": 0.187825,
+        "mean_abs_cal_gap": 0.006791
+      }
+    },
+    "FeatureOnlyMLP": {
+      "model": "FeatureOnlyMLP",
+      "cv_scheme": "5-fold StratifiedGroupKFold",
+      "mean_best_epoch": 20.4,
+      "ROC-AUC": 0.865664,
+      "PR-AUC": 0.663714,
+      "F1-Score": 0.615385,
+      "F1-at-tau": 0.603774,
+      "Precision": 0.666667,
+      "Recall": 0.571429,
+      "Brier": 0.094333,
+      "ECE": 0.056453,
+      "mean_p_distress": 0.185759,
+      "mean_pd_ttc": 0.039138,
+      "uncalibrated_oof": {
+        "roc_auc": 0.887719,
+        "pr_auc": 0.712776,
+        "f1": 0.625,
+        "precision": 0.555556,
+        "recall": 0.714286,
+        "brier": 0.110076,
+        "nll": 0.353289,
+        "ece": 0.10343,
+        "mean_pred_prob": 0.279118,
+        "mean_abs_cal_gap": 0.098083
+      },
+      "calibrated_oof": {
+        "roc_auc": 0.865664,
+        "pr_auc": 0.663714,
+        "f1": 0.615385,
+        "precision": 0.666667,
+        "recall": 0.571429,
+        "brier": 0.094333,
+        "nll": 0.314737,
+        "ece": 0.056453,
+        "mean_pred_prob": 0.185759,
+        "mean_abs_cal_gap": 0.004725
+      },
+      "calibrator_oof_global": {
+        "T": 1.222893,
+        "B": -1.031823
+      },
+      "fold_calibrators": [
+        {
+          "fold": 0,
+          "T": 1.149448,
+          "B": -1.023653
+        },
+        {
+          "fold": 1,
+          "T": 1.338319,
+          "B": -0.978512
+        },
+        {
+          "fold": 2,
+          "T": 1.372305,
+          "B": -1.031939
+        },
+        {
+          "fold": 3,
+          "T": 1.217748,
+          "B": -1.120061
+        },
+        {
+          "fold": 4,
+          "T": 1.027052,
+          "B": -0.996026
+        }
+      ]
+    },
+    "SupplyChainGNN": {
+      "model": "SupplyChainGNN",
+      "cv_scheme": "5-fold StratifiedGroupKFold",
+      "mean_best_epoch": 20.4,
+      "ROC-AUC": 0.829574,
+      "PR-AUC": 0.701125,
+      "F1-Score": 0.628571,
+      "F1-at-tau": 0.561404,
+      "Precision": 0.785714,
+      "Recall": 0.52381,
+      "Brier": 0.091982,
+      "ECE": 0.057041,
+      "mean_p_distress": 0.178094,
+      "mean_pd_ttc": 0.036567,
+      "uncalibrated_oof": {
+        "roc_auc": 0.845113,
+        "pr_auc": 0.711618,
+        "f1": 0.636364,
+        "precision": 0.608696,
+        "recall": 0.666667,
+        "brier": 0.106373,
+        "nll": 0.367991,
+        "ece": 0.11407,
+        "mean_pred_prob": 0.250129,
+        "mean_abs_cal_gap": 0.069095
+      },
+      "calibrated_oof": {
+        "roc_auc": 0.829574,
+        "pr_auc": 0.701125,
+        "f1": 0.628571,
+        "precision": 0.785714,
+        "recall": 0.52381,
+        "brier": 0.091982,
+        "nll": 0.337926,
+        "ece": 0.057041,
+        "mean_pred_prob": 0.178094,
+        "mean_abs_cal_gap": 0.002941
+      },
+      "calibrator_oof_global": {
+        "T": 1.584734,
+        "B": -0.944086
+      },
+      "fold_calibrators": [
+        {
+          "fold": 0,
+          "T": 1.607851,
+          "B": -0.933885
+        },
+        {
+          "fold": 1,
+          "T": 1.814959,
+          "B": -0.845512
+        },
+        {
+          "fold": 2,
+          "T": 1.812141,
+          "B": -0.951622
+        },
+        {
+          "fold": 3,
+          "T": 1.40172,
+          "B": -0.977817
+        },
+        {
+          "fold": 4,
+          "T": 1.303872,
+          "B": -1.046133
+        }
+      ]
+    },
+    "SupplyChainRGCN": {
+      "model": "SupplyChainRGCN",
+      "cv_scheme": "5-fold StratifiedGroupKFold",
+      "mean_best_epoch": 21.2,
+      "ROC-AUC": 0.834586,
+      "PR-AUC": 0.686372,
+      "F1-Score": 0.571429,
+      "F1-at-tau": 0.561404,
+      "Precision": 0.714286,
+      "Recall": 0.47619,
+      "Brier": 0.095959,
+      "ECE": 0.029809,
+      "mean_p_distress": 0.177843,
+      "mean_pd_ttc": 0.040547,
+      "uncalibrated_oof": {
+        "roc_auc": 0.855138,
+        "pr_auc": 0.717504,
+        "f1": 0.604651,
+        "precision": 0.590909,
+        "recall": 0.619048,
+        "brier": 0.108211,
+        "nll": 0.397107,
+        "ece": 0.102944,
+        "mean_pred_prob": 0.220397,
+        "mean_abs_cal_gap": 0.039363
+      },
+      "calibrated_oof": {
+        "roc_auc": 0.834586,
+        "pr_auc": 0.686372,
+        "f1": 0.571429,
+        "precision": 0.714286,
+        "recall": 0.47619,
+        "brier": 0.095959,
+        "nll": 0.349831,
+        "ece": 0.029809,
+        "mean_pred_prob": 0.177843,
+        "mean_abs_cal_gap": 0.003191
+      },
+      "calibrator_oof_global": {
+        "T": 2.08831,
+        "B": -0.880586
+      },
+      "fold_calibrators": [
+        {
+          "fold": 0,
+          "T": 1.992237,
+          "B": -0.868464
+        },
+        {
+          "fold": 1,
+          "T": 2.416211,
+          "B": -0.810447
+        },
+        {
+          "fold": 2,
+          "T": 2.433875,
+          "B": -0.940059
+        },
+        {
+          "fold": 3,
+          "T": 2.081196,
+          "B": -0.792627
+        },
+        {
+          "fold": 4,
+          "T": 1.508865,
+          "B": -1.0121
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,133 @@
+# ==========================================
+# Python / Conda Environment & Caches
+# ==========================================
+env/
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+*.egg
+
+# ==========================================
+# Jupyter Notebook Checkpoints
+# ==========================================
+.ipynb_checkpoints/
+notebooks/
+
+# ==========================================
+# OS / IDE / Temp
+# ==========================================
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+.tmp.drivedownload/
+.tmp.driveupload/
+node_modules/
+.pytest_cache/
+*.log
+*.tmp
+.env
+
+# ==========================================
+# Offline / Non-Repo Storage
+# ==========================================
+static_offline_folder/
+static_offiline_folder/
+
+# ==========================================
+# Local Workspace & Private Notes
+# ==========================================
+ai_files/
+README_Supply.md
+SUMMARY_Supply.md
+.agents/
+scratch/
+not_important_supply/
+SCNCC_Showcase/
+AI_AGENT_CONTEXT.md
+CODEBASE_CONTEXT.md
+project_bug_log.md
+phasewiseImplementation.md
+Documentation.md
+prompts.txt
+rough_work.md
+phase*.txt
+phase*.md
+Reading materials/
+SCNCC_*.md
+SCNCC_Detailed_Roadmap*
+BPCL_*
+
+# ==========================================
+# Unrelated LaTeX Drafts
+# ==========================================
+BPCL_Report.tex
+
+# ==========================================
+# Local Data Ingestion & Database Utilities
+# ==========================================
+scripts/
+graph/entity_resolution.py
+api/view_db.py
+api/load_data.py
+data/analysis_temp.py
+data/append_group_b.py
+data/impute_subsidiaries.py
+data/scncc.db
+
+# ==========================================
+# Intermediate Training Artifacts
+# (Production weights & metadata remain tracked)
+# ==========================================
+model/baseline/
+model/gnn/
+model/weights/old_*
+
+# ==========================================
+# Heavy Raw & Intermediate Data Caches
+# (Canonical graph/node matrices remain tracked)
+# ==========================================
+data/external/
+data/raw/company_financials_validated.csv
+data/raw/supply_chain_combined.csv
+data/processed/company_financials_resolved.csv
+data/processed/*_consolidation_map.json
+data/processed/entity_index.json
+data/processed/*_manifest.json
+data/processed/supply_chain_resolved.csv
+
+# ==========================================
+# LaTeX Source & Auxiliary Files (PDF only in repo)
+# ==========================================
+*.aux
+*.out
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+*.lof
+*.lot
+docs/*.tex
+docs/*.aux
+docs/*.log
+docs/*.out
+docs/*.toc
+docs/*.lof
+docs/*.lot
+docs/archived_aspirational_plans/
+docs/decisions.md
+docs/deferred_features.md
+docs/phase*.md
+docs/SCNCC_Research_Report.*
+docs/SCNCC_Technical_Report.*
+
+# ==========================================
+# Frontend Build Artifacts
+# ==========================================
+frontend/node_modules/
+frontend/dist/
+frontend/.eslintcache

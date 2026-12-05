@@ -1,0 +1,43 @@
+{
+  "model": "LogisticRegression",
+  "cv_scheme": "5-fold StratifiedGroupKFold",
+  "n_nodes": 116,
+  "n_pos": 21,
+  "tau_empirical": 0.181034,
+  "tau_ttc": 0.02,
+  "ROC-AUC": 0.881203,
+  "AUC-ROC": 0.881203,
+  "PR-AUC": 0.813517,
+  "F1-Score": 0.75,
+  "F1-at-tau": 0.75,
+  "Precision": 0.789474,
+  "Recall": 0.714286,
+  "Brier": 0.06544,
+  "ECE": 0.058343,
+  "mean_p_distress": 0.187825,
+  "mean_pd_ttc": 0.061194,
+  "uncalibrated_oof": {
+    "roc_auc": 0.887719,
+    "pr_auc": 0.815872,
+    "f1": 0.755556,
+    "precision": 0.708333,
+    "recall": 0.809524,
+    "brier": 0.083473,
+    "nll": 0.30606,
+    "ece": 0.110627,
+    "mean_pred_prob": 0.272817,
+    "mean_abs_cal_gap": 0.091782
+  },
+  "calibrated_oof": {
+    "roc_auc": 0.881203,
+    "pr_auc": 0.813517,
+    "f1": 0.75,
+    "precision": 0.789474,
+    "recall": 0.714286,
+    "brier": 0.06544,
+    "nll": 0.257182,
+    "ece": 0.058343,
+    "mean_pred_prob": 0.187825,
+    "mean_abs_cal_gap": 0.006791
+  }
+}

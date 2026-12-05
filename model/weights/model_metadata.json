@@ -1,0 +1,147 @@
+{
+  "best_architecture": "SupplyChainRGCN",
+  "num_features": 22,
+  "continuous_feature_count": 14,
+  "feature_cols": [
+    "revenue",
+    "total_debt",
+    "market_cap",
+    "current_ratio",
+    "debt_to_equity",
+    "profit_margin",
+    "revenue_growth",
+    "roa",
+    "betweenness_centrality",
+    "eigenvector_centrality",
+    "pagerank",
+    "upstream_pagerank",
+    "upstream_eigenvector_centrality",
+    "clustering_coefficient",
+    "revenue_imputed",
+    "total_debt_imputed",
+    "market_cap_imputed",
+    "current_ratio_imputed",
+    "debt_to_equity_imputed",
+    "profit_margin_imputed",
+    "revenue_growth_imputed",
+    "roa_imputed"
+  ],
+  "edge_type_order": [
+    "tier1_supplier",
+    "tier2_supplier_semiconductor",
+    "tier2_supplier_battery",
+    "raw_material_supplier",
+    "trade_credit",
+    "ownership"
+  ],
+  "num_relations": 6,
+  "scaler_mean": [
+    23.607151458,
+    21.9041779396,
+    23.4383689063,
+    2.0295431034,
+    0.7903439224,
+    -0.0088571121,
+    0.0821551724,
+    0.0240946552,
+    0.0032529788,
+    0.0479772936,
+    0.0086206897,
+    0.0086206897,
+    0.0412747142,
+    0.1640241957
+  ],
+  "scaler_scale": [
+    1.5492675193,
+    3.4345461749,
+    1.7270841212,
+    2.0029757922,
+    0.8698005821,
+    0.2720255274,
+    0.214157435,
+    0.0853942547,
+    0.0089325859,
+    0.0794913137,
+    0.0069875997,
+    0.0096058445,
+    0.0831690304,
+    0.1153520522
+  ],
+  "calibrator_T": 2.08831,
+  "calibrator_B": -1.04584666,
+  "tau_empirical": 0.181034,
+  "tau_ttc": 0.02,
+  "production_epochs": 21,
+  "in_sample_mean_p_distress": 0.183327,
+  "in_sample_mean_pd_ttc": 0.038083,
+  "oof_summary": {
+    "model": "SupplyChainRGCN",
+    "cv_scheme": "5-fold StratifiedGroupKFold",
+    "mean_best_epoch": 21.2,
+    "ROC-AUC": 0.834586,
+    "PR-AUC": 0.686372,
+    "F1-Score": 0.571429,
+    "F1-at-tau": 0.561404,
+    "Precision": 0.714286,
+    "Recall": 0.47619,
+    "Brier": 0.095959,
+    "ECE": 0.029809,
+    "mean_p_distress": 0.177843,
+    "mean_pd_ttc": 0.040547,
+    "uncalibrated_oof": {
+      "roc_auc": 0.855138,
+      "pr_auc": 0.717504,
+      "f1": 0.604651,
+      "precision": 0.590909,
+      "recall": 0.619048,
+      "brier": 0.108211,
+      "nll": 0.397107,
+      "ece": 0.102944,
+      "mean_pred_prob": 0.220397,
+      "mean_abs_cal_gap": 0.039363
+    },
+    "calibrated_oof": {
+      "roc_auc": 0.834586,
+      "pr_auc": 0.686372,
+      "f1": 0.571429,
+      "precision": 0.714286,
+      "recall": 0.47619,
+      "brier": 0.095959,
+      "nll": 0.349831,
+      "ece": 0.029809,
+      "mean_pred_prob": 0.177843,
+      "mean_abs_cal_gap": 0.003191
+    },
+    "calibrator_oof_global": {
+      "T": 2.08831,
+      "B": -0.880586
+    },
+    "fold_calibrators": [
+      {
+        "fold": 0,
+        "T": 1.992237,
+        "B": -0.868464
+      },
+      {
+        "fold": 1,
+        "T": 2.416211,
+        "B": -0.810447
+      },
+      {
+        "fold": 2,
+        "T": 2.433875,
+        "B": -0.940059
+      },
+      {
+        "fold": 3,
+        "T": 2.081196,
+        "B": -0.792627
+      },
+      {
+        "fold": 4,
+        "T": 1.508865,
+        "B": -1.0121
+      }
+    ]
+  }
+}

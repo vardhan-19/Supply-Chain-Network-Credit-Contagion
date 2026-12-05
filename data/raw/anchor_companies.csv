@@ -1,0 +1,117 @@
+entity_id,name,ticker,country,tier,sector,is_public
+4393876e-902d-4d70-9430-e0a58cc81ad1,Adient,ADNT,IE,Tier1,Automotive,True
+0787b46d-11bb-4bb0-ab75-4adcf73c3dac,Aisin Corp,7259.T,JP,Tier1,Automotive,True
+e21e48f8-07db-4d3e-988f-dee0320c01c1,Albemarle Corp,ALB,US,Tier3,Automotive,True
+f317cab5-7011-4a1a-bb09-8c0da9ba7470,Alcoa Corp,AA,US,Tier2,Automotive,True
+09aaa4d3-87b6-499c-b14c-326cc9ba9115,Alibaba,BABA,Global,Tier3,Automotive,True
+5c4a2f79-6cbb-4182-a41b-73536e94392c,American Axle,AXL,US,Tier1,Automotive,True
+d7ee0e62-ae90-4210-8a00-c8b7debd9894,Amphenol Corp,APH,US,Tier1,Automotive,True
+143d31f0-b00f-4880-8dce-7499bf5a0d17,Aptiv,APTV,IE,Tier1,Automotive,True
+20607452-27c5-495a-9af2-1b6b0b41a4b7,ArcelorMittal,MT,LU,Tier3,Automotive,True
+2e99fb3d-d9d5-4438-ae8f-0dea15514ba8,Aston Martin,AML.L,GB,OEM,Automotive,True
+39bb2a0e-1abf-4a49-a6a0-97e3fd0b3151,Autoliv,ALV,SE,Tier1,Automotive,True
+db156cbc-b6da-44e5-9f5b-108ae618eefc,BAIC Group,1958.HK,Global,Tier3,Automotive,True
+93ef3a56-6cca-40ac-9bc0-7021b3d2034b,BASF,BASFY,DE,Tier2,Automotive,True
+bded4f95-33c0-4d2f-a0f5-111bd5642367,BMW Group,BMW.DE,DE,OEM,Automotive,True
+57b54a5c-84f5-4d10-acdf-d44184b0ecda,BYD Company,1211.HK,CN,OEM,Automotive,True
+e5e0f827-3edb-4212-a2c2-e71d450fb413,BorgWarner,BWA,US,Tier1,Automotive,True
+7cfd268b-37ba-4678-9fd5-8293e19a63ca,Brembo,BRE.MI,IT,Tier1,Automotive,True
+d08be1a0-c2b3-486d-a0cc-f65d47a4cb3f,Bridgestone,5108.T,JP,Tier1,Automotive,True
+177e738e-5a8c-4a0c-9172-4318aac3a365,CATL,300750.SZ,CN,Tier2,Automotive,True
+48d07647-b710-4bd0-96c1-c2b22310a2b3,Changan Automobile,000625.SZ,CN,OEM,Automotive,True
+d17a00f2-7d05-4627-9d38-23e5d98aaca0,Continental AG,CTTAY,DE,Tier1,Automotive,True
+01170ac6-17d0-4d77-a004-453b85cdd890,Dana Incorporated,DAN,US,Tier1,Automotive,True
+b9898e4a-cedd-4008-aebf-809bc4cef01b,Denso Corp,DNZOY,JP,Tier1,Automotive,True
+5fa24a3f-2580-4bb4-a901-713725b32281,Dongfeng Motor Group,0489.HK,Global,Tier3,Automotive,True
+cb384f5e-f753-4748-a25e-6b174644b0f6,EVE Energy,300014.SZ,CN,Tier2,Automotive,True
+2f3d03f8-6f57-4d84-a7cb-5f2c4cdb27bd,Envision AESC,,CN,Tier2,Automotive,False
+d9d99f8c-d072-4808-b358-c7e6da4ab9fd,Exor NV,EXO.VI,Global,Tier3,Automotive,True
+21c0adfe-d224-4fdc-b159-8ffdc21821da,Faurecia / Forvia,FURCF,FR,Tier1,Automotive,True
+3109eb4c-ceb0-44f4-87ec-015984f50bbf,Ferrari NV,RACE,IT,OEM,Automotive,True
+0410c762-c625-4ae7-a741-eb37a7ef653c,Flex Ltd,FLEX,SG,Tier2,Automotive,True
+d86b551e-570c-437d-8bf4-f820782011ca,Ford Motor,F,US,OEM,Automotive,True
+6ac6336d-a77a-42e0-abca-d7464f606d14,Geely Auto,GELYF,CN,OEM,Automotive,True
+21550dce-ee91-42e7-8b83-b5e2e3d19385,General Motors,GM,US,OEM,Automotive,True
+de25424a-e732-4e9c-818d-2eaccf07a6c9,Gentex Corporation,GNTX,US,Tier1,Automotive,True
+0a88d5c2-f203-444f-8407-5026f9b93ba6,Gestamp,GEST.MC,ES,Tier1,Automotive,True
+bce6e598-c664-4de1-ae6c-63dc7c0186ff,Goodyear Tire,GT,US,Tier1,Automotive,True
+b75a92fd-1fc0-4b4d-9fea-693dee8dfb8e,Guoxuan High-Tech,002074.SZ,CN,Tier2,Automotive,True
+3633221f-ab2e-4a0e-bf7d-78c224bc6dee,Hella,HLE.DE,DE,Tier1,Automotive,True
+eaaeb90f-0e52-4a16-95aa-0a95c44df9b3,Hino Motors,HINOY,JP,OEM,Automotive,True
+458ad265-a016-42b4-9003-de329479adb8,Hitachi Astemo,,JP,Tier1,Automotive,False
+161ab983-1853-4ecf-8617-8915923452d5,Honda Motor,HMC,JP,OEM,Automotive,True
+345bf2b3-da40-4524-8a4d-89b32f2f0083,Hyundai Mobis,012330.KS,KR,Tier1,Automotive,True
+2ecfe2ac-9204-4232-9eeb-aa4fa1a8ac6e,Hyundai Motor,005380.KS,KR,OEM,Automotive,True
+b1305fd9-6dbc-4b3d-b312-145167fd5faf,Infineon Technologies,IFX.DE,DE,Tier2,Automotive,True
+97953e85-cb13-47d5-aa91-52613c795398,JTEKT,6473.T,JP,Tier1,Automotive,True
+dc248965-3301-4977-8248-ccf6e9fcd987,Kia Corp,000270.KS,KR,OEM,Automotive,True
+430457c8-402a-4381-a59c-4f0358a17b62,Koito Manufacturing,7276.T,JP,Tier1,Automotive,True
+2ea119cf-2046-4288-9a17-65c621a29a17,LG Energy Solution,373220.KS,KR,Tier2,Automotive,True
+7b9c5f99-b841-4d0e-950d-35070ec00431,Leapmotor,9863.HK,Global,Tier2,Automotive,True
+9c75120d-318f-4243-9912-8e3316fd2ca0,Lear Corporation,LEA,US,Tier1,Automotive,True
+730a33c4-c7aa-42ff-a2e8-b4c733e18bf7,Li Auto,LI,CN,OEM,Automotive,True
+fc2acb50-3e69-48c7-9432-4a422f84160d,Linamar Corp,LNR.TO,CA,Tier1,Automotive,True
+731bb35b-c370-4db8-a6e3-848b3e03c15f,Lithium Americas,LAC,Global,Tier2,Automotive,True
+f07c87d0-faea-4655-969e-631a30df2972,Lucid Group,LCID,US,OEM,Automotive,True
+13ba38a1-eef2-46bd-82ec-7eb9bfb9b641,Magna International,MGA,Global,Tier2,Automotive,True
+641cafb2-4c63-4ef0-a106-94d4a398fa56,Mahindra & Mahindra,M&M.NS,IN,OEM,Automotive,True
+6e4b7b82-826a-47a4-b779-5ae027dddcb3,Mahle GmbH,,DE,Tier1,Automotive,False
+87b75dbc-0184-4268-bdfe-f95114cb2e5e,Marelli,,JP,Tier1,Automotive,False
+7a7770d5-24d2-46bd-9b58-c74373968825,Martinrea International,MRE.TO,CA,Tier1,Automotive,True
+e77299ad-a144-4e57-a6e1-d9be06a7ec07,Mazda Motor,7261.T,JP,OEM,Automotive,True
+ffa881eb-366f-4116-b7db-c92c98d0dfe1,Melexis,MELE.BR,BE,Tier2,Automotive,True
+e6911e61-6138-4b69-9f67-0789f080d98e,Mercedes-Benz,MBGAF,DE,OEM,Automotive,True
+4dac5cf0-b3c8-49c8-8232-35c35691ac3c,Michelin,ML.PA,FR,Tier1,Automotive,True
+8c9e4552-1b34-4fc8-a401-b636a0312c30,Mitsubishi Motors,7211.T,JP,OEM,Automotive,True
+39e10b79-45e4-465a-a3b9-5da24b7519eb,Mobileye,MBLY,IL,Tier2,Automotive,True
+eb041eba-10e6-4861-8338-6a1ae3963ec4,Motherson Group,MOTHERSON.NS,IN,Tier1,Automotive,True
+6f5dd3d1-ee22-434a-9294-f19f80707161,Murata Manufacturing,6981.T,JP,Tier2,Automotive,True
+c53655a5-12fb-4c91-a2ac-939278d4817a,NIO Inc,NIO,CN,OEM,Automotive,True
+45fe0c8a-a4ea-415d-9d1d-8a30d70bc578,NSK Ltd,6471.T,JP,Tier1,Automotive,True
+e584309a-17dd-4977-b09c-95e3f3ca05b7,NXP Semiconductors,NXPI,NL,Tier2,Automotive,True
+4723784e-e51c-45ea-a42d-b269b2ad71c2,Nissan Motor,NSANY,JP,OEM,Automotive,True
+e213adc1-dffc-49d6-a0fd-361c14864572,Novelis,,US,Tier3,Automotive,False
+e83c9510-5661-4e74-a897-696264a6e38a,Nucor Steel,NUE,US,Tier2,Automotive,True
+bb52674d-9262-413f-8e1e-16e8c78393d4,Nvidia Corp,NVDA,US,Tier2,Automotive,True
+8a0bed86-6492-46b8-b601-6ea1a34a2ae5,Onsemi,ON,US,Tier2,Automotive,True
+34774f11-ab9f-4f46-bf22-257dcc098792,Panasonic Holdings,6752.T,JP,Tier2,Automotive,True
+ad02872a-a9a5-40ec-98ca-81ad1aed80e9,Pininfarina,PNF.F,Global,Tier3,Automotive,True
+2926e499-05b2-4d12-b383-0e13fcb2a7e8,Polestar,PSNY,SE,OEM,Automotive,True
+38234897-ef92-4e12-872b-4dfa4e3239bf,Porsche AG,DRPRY,DE,OEM,Automotive,True
+820cbf67-5a48-4ae5-9f90-212b40d8c59f,Porsche Automobil Holding SE,PAH3.DE,Global,Tier3,Automotive,True
+16d73c85-a443-41fb-bba5-c2a1e28eedfd,Qualcomm,QCOM,US,Tier2,Automotive,True
+b4b23418-6703-46fc-8bad-19939956fdf3,Renault Group,RNLSY,FR,OEM,Automotive,True
+4d443bb4-5c11-492b-9507-414b809728e2,Renesas Electronics,6723.T,JP,Tier2,Automotive,True
+df381837-cd4f-49e2-bc81-717f1d4b44ef,Rivian Automotive,RIVN,US,OEM,Automotive,True
+49dfe77d-9e50-4d99-bde4-c969ad82195e,Robert Bosch,,DE,Tier1,Automotive,False
+eb9755c0-d780-422d-bff1-285aaa271ff2,Rohm Semiconductor,6963.T,JP,Tier2,Automotive,True
+13bccf5a-3dd7-4308-b15e-32bee92c22f6,SAIC Motor,600104.SS,CN,OEM,Automotive,True
+bf1093e6-49ee-4b98-b6da-a65f345fe655,SK On,,KR,Tier2,Automotive,False
+7916a6e4-f363-4418-9705-fc164d723364,SQM,SQM,CL,Tier3,Automotive,True
+199af731-058a-4980-9f06-673ef5f09a89,STMicroelectronics,STM,CH,Tier2,Automotive,True
+26344685-da5b-49bb-a9c4-39fd882f660a,Samsung Electronics,005930.KS,KR,Tier2,Automotive,True
+f7298c81-24fc-492c-b15e-c5e4053f4b90,Schaeffler AG,SHA0.DE,DE,Tier1,Automotive,True
+8cda8f66-c71f-4751-9ddf-b4e6a7728f7a,Sensata Technologies,ST,US,Tier2,Automotive,True
+1a743e3f-881a-43af-b626-fa8b84975e97,Solid Power,SLDP,Global,Tier2,Automotive,True
+c51fc82c-82d0-40e4-8a78-30ffbbb1f8ef,Sony,SONY,Global,Tier2,Automotive,True
+4d3a3caa-fd73-42ed-bf38-8dcdc124a373,Stellantis,STLA,NL,OEM,Automotive,True
+4daed07f-2a05-4a11-8c5d-01a9506b7542,Subaru Corp,7270.T,JP,OEM,Automotive,True
+dfec0f76-8a00-40f0-91d4-938e6b1935fb,Sumitomo Electric,5802.T,JP,Tier1,Automotive,True
+cdcf25df-4509-4d6c-bc1c-ee838a409e37,Suzuki Motor,7269.T,JP,OEM,Automotive,True
+943cc6cd-1d91-4f1a-b259-851cb823e3fb,TE Connectivity,TEL,CH,Tier1,Automotive,True
+bb0c8f6f-0a46-4b5d-8ee4-56bfb8848f30,TSMC,TSM,TW,Tier2,Automotive,True
+683fa885-a874-4aad-bf8f-1f43c019be65,Tata Motors,TATAMOTORS.NS,IN,OEM,Automotive,True
+8b81e9d4-0944-467d-930e-f66f6480b392,Tencent,0700.HK,Global,Tier3,Automotive,True
+2a7f58ae-dc25-44a0-a16f-d2b12af09f00,Tenneco,TENNIND.NS,US,Tier1,Automotive,True
+d89102ce-eb0e-4365-8779-a0eebb48948d,Tesla,TSLA,US,OEM,Automotive,True
+fe33275a-8145-4ea3-8cc1-8a3cbb1c258b,Texas Instruments,TXN,US,Tier2,Automotive,True
+154b36ae-895b-46d5-8b02-e295217d39b7,Toyota Motor,TM,JP,OEM,Automotive,True
+11a974b6-3ef8-422b-9a4e-b0effc302f36,Umicore,UMI.BR,BE,Tier3,Automotive,True
+c9b81576-ff8c-426a-b53d-4ccee4339bca,Valeo,VLEEY,FR,Tier1,Automotive,True
+6a8bf970-07b6-42ba-bac0-783876e26a17,VinFast,VFS,VN,OEM,Automotive,True
+2b6e7ff7-3728-4aeb-9f95-e56a1e46e689,Visteon Corporation,VC,US,Tier1,Automotive,True
+c82c485f-35d1-48cb-be1a-3cedefe77059,Volkswagen Group,VWAGY,DE,OEM,Automotive,True
+56dc68fc-b02e-49b0-90e7-02448a2509f2,Volvo Cars,VOLCAR-B.ST,SE,OEM,Automotive,True
+2d5c259a-6575-4212-a843-f9a62581597f,Xpeng Inc,XPEV,CN,OEM,Automotive,True
+548dc277-354b-44fd-bc65-4869d315744b,Yazaki,,JP,Tier1,Automotive,False
+bb83c27a-2ddc-4751-994b-9d7ab405b4a6,ZF Friedrichshafen,,DE,Tier1,Automotive,False
