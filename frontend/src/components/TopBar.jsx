@@ -60,7 +60,7 @@ function TopBar({
           <span className="topbar__badge__dot" style={{ background: '#dc2626' }} />
           <Tooltip
             term="High Risk"
-            text="Companies with more than a 50% chance of defaulting on (failing to repay) their debts. These are the most financially dangerous firms in the network."
+            text="Companies with ≥ 5.0% Through-the-Cycle 1Y Probability of Default (elevated credit risk tier)."
           >
             <span>High Risk</span>
           </Tooltip>
@@ -71,7 +71,7 @@ function TopBar({
           <span className="topbar__badge__dot" style={{ background: '#d97706' }} />
           <Tooltip
             term="Medium Risk"
-            text="Companies with a 20–50% chance of defaulting. They are under financial stress but not yet in imminent danger."
+            text="Companies with 1.5%–5.0% Through-the-Cycle 1Y Probability of Default (watchlist tier)."
           >
             <span>Medium</span>
           </Tooltip>
@@ -82,7 +82,7 @@ function TopBar({
           <span className="topbar__badge__dot" style={{ background: '#059669' }} />
           <Tooltip
             term="Low Risk"
-            text="Companies with less than a 20% chance of defaulting. These firms are financially stable and unlikely to cause problems in the network."
+            text="Companies with < 1.5% Through-the-Cycle 1Y Probability of Default (investment-grade tier)."
           >
             <span>Low Risk</span>
           </Tooltip>

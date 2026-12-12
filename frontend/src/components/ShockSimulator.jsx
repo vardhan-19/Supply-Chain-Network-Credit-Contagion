@@ -444,17 +444,17 @@ const ShockSimulator = memo(function ShockSimulator({
 // ═══════════════ Helpers ═══════════════
 
 function getRiskColor(node) {
-  const pd = node.pd ?? 0;
-  if (pd >= 0.5) return '#FF6B6B';
-  if (pd >= 0.2) return '#FFB300';
+  const tier = getRiskTier(node);
+  if (tier === 'High') return '#FF6B6B';
+  if (tier === 'Medium') return '#FFB300';
   return '#00E676';
 }
 
 function getRiskTier(node) {
   if (node.risk_tier) return node.risk_tier;
   const pd = node.pd ?? 0;
-  if (pd >= 0.5) return 'High';
-  if (pd >= 0.2) return 'Medium';
+  if (pd >= 0.05) return 'High';
+  if (pd >= 0.015) return 'Medium';
   return 'Low';
 }
 
@@ -463,10 +463,10 @@ function formatCurrency(val) {
   if (val === 0) return '$0';
   const abs = Math.abs(val);
   const sign = val < 0 ? '-' : '';
-  if (abs >= 1e12) return `${sign}${(abs / 1e12).toFixed(2)}T`;
-  if (abs >= 1e9)  return `${sign}${(abs / 1e9).toFixed(2)}B`;
-  if (abs >= 1e6)  return `${sign}${(abs / 1e6).toFixed(2)}M`;
-  if (abs >= 1e3)  return `${sign}${(abs / 1e3).toFixed(0)}K`;
+  if (abs >= 1e12) return `${sign}$${(abs / 1e12).toFixed(2)}T`;
+  if (abs >= 1e9)  return `${sign}$${(abs / 1e9).toFixed(2)}B`;
+  if (abs >= 1e6)  return `${sign}$${(abs / 1e6).toFixed(2)}M`;
+  if (abs >= 1e3)  return `${sign}$${(abs / 1e3).toFixed(0)}K`;
   return `${sign}$${abs.toFixed(0)}`;
 }
 

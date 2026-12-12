@@ -32,6 +32,13 @@ const NODE_HEALTHY_BORDER = '#90AAFF';
 const NODE_DEFAULT_COLOR  = '#FF4C4C';
 const NODE_DEFAULT_BORDER = '#CC0000';
 
+// Match backend Basel TTC 1Y PD risk tiers (High >= 5.0%, Medium >= 1.5%, Low < 1.5%)
+function isHighRiskNode(node) {
+  if (node.risk_tier) return node.risk_tier === 'High';
+  if (node.pd !== undefined) return node.pd >= 0.05;
+  return node.default_label === 1;
+}
+
 // ── Generate a short 3-4 char ticker label from the company name ──
 function getNodeTicker(node) {
   // Use real ticker if available
@@ -502,7 +509,7 @@ const NetworkGraph = forwardRef(({
 
           ctx.beginPath();
           ctx.arc(node.x, node.y, baseR, 0, 2 * Math.PI);
-          const isDefault = node.pd !== undefined ? node.pd >= 0.5 : node.default_label === 1;
+          const isDefault = isHighRiskNode(node);
           ctx.fillStyle = isDefault ? NODE_DEFAULT_COLOR : NODE_HEALTHY_COLOR;
           ctx.fill();
 
@@ -554,7 +561,7 @@ const NetworkGraph = forwardRef(({
 
         ctx.beginPath();
         ctx.arc(node.x, node.y, amberR, 0, 2 * Math.PI);
-        const isDefault = node.pd !== undefined ? node.pd >= 0.5 : node.default_label === 1;
+        const isDefault = isHighRiskNode(node);
         ctx.fillStyle = isDefault ? NODE_DEFAULT_COLOR : NODE_HEALTHY_COLOR;
         ctx.fill();
         ctx.strokeStyle = `rgba(255, 179, 0, ${0.6 + pulsePhase * 0.4})`;
@@ -589,7 +596,7 @@ const NetworkGraph = forwardRef(({
         return;
       }
 
-      const isDefault = node.pd !== undefined ? node.pd >= 0.5 : node.default_label === 1;
+      const isDefault = isHighRiskNode(node);
       ctx.beginPath();
       ctx.arc(node.x, node.y, baseR, 0, 2 * Math.PI);
       ctx.fillStyle = isDefault ? 'rgba(255,76,76,0.18)' : 'rgba(160,180,220,0.18)';
@@ -599,7 +606,7 @@ const NetworkGraph = forwardRef(({
     }
 
     // ── NORMAL MODE ──
-    const isDefault   = node.pd !== undefined ? node.pd >= 0.5 : node.default_label === 1;
+    const isDefault   = isHighRiskNode(node);
     const fillColor   = isDefault ? NODE_DEFAULT_COLOR  : NODE_HEALTHY_COLOR;
     const borderColor = isDefault ? NODE_DEFAULT_BORDER : NODE_HEALTHY_BORDER;
 
@@ -732,8 +739,8 @@ const NetworkGraph = forwardRef(({
           </>
         ) : (
           <>
-            <LegendDot color={NODE_HEALTHY_COLOR} border={NODE_HEALTHY_BORDER} label="Healthy company" />
-            <LegendDot color={NODE_DEFAULT_COLOR} border={NODE_DEFAULT_BORDER} label="Defaulted company" />
+            <LegendDot color={NODE_HEALTHY_COLOR} border={NODE_HEALTHY_BORDER} label="Healthy / Low-Medium risk" />
+            <LegendDot color={NODE_DEFAULT_COLOR} border={NODE_DEFAULT_BORDER} label="High-risk company (PD ≥ 5%)" />
           </>
         )}
 

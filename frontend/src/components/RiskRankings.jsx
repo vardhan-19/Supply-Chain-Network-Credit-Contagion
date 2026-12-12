@@ -62,7 +62,7 @@ const RiskRankings = memo(function RiskRankings({ nodes = [], selectedCompany = 
           <span className="risk-summary__value" style={{ color: '#FF6B6B' }}>{counts.high}</span>
           <Tooltip
             term="High Risk"
-            text="Companies with >50% probability of defaulting on their debt. The AI model flags these as financially distressed."
+            text="Companies with ≥ 5.0% Through-the-Cycle 1Y Probability of Default (elevated credit risk tier)."
           >
             <span className="risk-summary__label">High</span>
           </Tooltip>
@@ -71,7 +71,7 @@ const RiskRankings = memo(function RiskRankings({ nodes = [], selectedCompany = 
           <span className="risk-summary__value" style={{ color: '#FFB300' }}>{counts.medium}</span>
           <Tooltip
             term="Medium Risk"
-            text="Companies with 20–50% probability of default. Elevated credit risk — worth monitoring closely."
+            text="Companies with 1.5%–5.0% Through-the-Cycle 1Y Probability of Default (watchlist tier)."
           >
             <span className="risk-summary__label">Medium</span>
           </Tooltip>
@@ -80,7 +80,7 @@ const RiskRankings = memo(function RiskRankings({ nodes = [], selectedCompany = 
           <span className="risk-summary__value" style={{ color: '#00E676' }}>{counts.low}</span>
           <Tooltip
             term="Low Risk"
-            text="Companies with <20% probability of default. Financially stable — unlikely to cause chain reactions."
+            text="Companies with < 1.5% Through-the-Cycle 1Y Probability of Default (investment-grade tier)."
           >
             <span className="risk-summary__label">Low</span>
           </Tooltip>
@@ -117,7 +117,7 @@ const RiskRankings = memo(function RiskRankings({ nodes = [], selectedCompany = 
             </Tooltip>
             <Tooltip
               term="Risk Tier"
-              text="High (>50% PD): financially distressed. Medium (20–50% PD): elevated risk. Low (<20% PD): financially stable."
+              text="High (≥ 5.0% TTC PD): elevated risk. Medium (1.5%–5.0% PD): watchlist. Low (< 1.5% PD): investment-grade."
             >
               <span className="risk-list__header-risk">Risk ⓘ</span>
             </Tooltip>
@@ -183,8 +183,8 @@ const RiskRankings = memo(function RiskRankings({ nodes = [], selectedCompany = 
 function getRiskTier(node) {
   if (node.risk_tier) return node.risk_tier;
   const pd = node.pd ?? 0;
-  if (pd >= 0.5) return 'High';
-  if (pd >= 0.2) return 'Medium';
+  if (pd >= 0.05) return 'High';
+  if (pd >= 0.015) return 'Medium';
   return 'Low';
 }
 

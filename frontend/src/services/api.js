@@ -49,6 +49,7 @@ export async function fetchGraphData() {
  * @returns {Promise<{shocked_company: string, total_systemic_loss_increase: number, affected_nodes: Array}>}
  */
 export async function runSimulation(companyId, shockType = 'node_removal', sourceCompanyId = null) {
+  let apiError = null;
   try {
     const res = await fetch('/simulate', {
       method: 'POST',
@@ -64,9 +65,20 @@ export async function runSimulation(companyId, shockType = 'node_removal', sourc
       if (data && !data.error) {
         return data;
       }
+    } else if (res.status >= 400 && res.status < 500) {
+      const ct = res.headers.get('content-type') || '';
+      if (ct.includes('application/json')) {
+        const errBody = await res.json();
+        if (errBody?.detail) {
+          apiError = new Error(errBody.detail);
+        }
+      }
     }
   } catch {
     console.info('Backend API unavailable. Resolving simulation from precomputed GNN cache.');
+  }
+  if (apiError) {
+    throw apiError;
   }
 
   const staticSimCache = await getStaticSimCache();

@@ -73,7 +73,7 @@ function CompanyDetail({ company, links, nodes }) {
   const totalOut = Object.values(outbound).reduce((s, arr) => s + arr.length, 0);
 
   const pd      = company.pd ?? 0;
-  const tier    = company.risk_tier || (pd >= 0.5 ? 'High' : pd >= 0.2 ? 'Medium' : 'Low');
+  const tier    = company.risk_tier || (pd >= 0.05 ? 'High' : pd >= 0.015 ? 'Medium' : 'Low');
   const pdColor = tier === 'High' ? '#dc2626' : tier === 'Medium' ? '#d97706' : '#059669';
 
   const confText = rawConf && typeof rawConf === 'string'
@@ -91,10 +91,10 @@ function CompanyDetail({ company, links, nodes }) {
             term={`${tier} Risk`}
             text={
               tier === 'High'
-                ? 'High Risk: >50% probability of defaulting on its debts.'
+                ? 'High Risk: ≥ 5.0% Through-the-Cycle 1Y Probability of Default.'
                 : tier === 'Medium'
-                ? 'Medium Risk: 20–50% chance of default. Under financial stress.'
-                : 'Low Risk: <20% chance of default. Financially stable.'
+                ? 'Medium Risk: 1.5%–5.0% Through-the-Cycle 1Y Probability of Default.'
+                : 'Low Risk: < 1.5% Through-the-Cycle 1Y Probability of Default.'
             }
           >
             <span className={`cd-badge cd-badge--${tier.toLowerCase()}`}>{tier} Risk</span>
@@ -163,10 +163,10 @@ function CompanyDetail({ company, links, nodes }) {
           value={company.interest_coverage != null ? company.interest_coverage.toFixed(1) + '×' : '—'}
           tone={company.interest_coverage == null ? 'neutral' : company.interest_coverage >= 3 ? 'good' : company.interest_coverage >= 1.5 ? 'neutral' : 'bad'}
           tooltip="Operating profit ÷ interest payments. Below 1.5× means the company can barely pay its debt interest." />
-        <MetricCard label="GNN Credit Status"
+        <MetricCard label="Altman Z / Distress Label"
           value={company.default_label === 1 ? '⚠ Distressed' : '✓ Healthy'}
           tone={company.default_label === 1 ? 'bad' : 'good'}
-          tooltip="Machine-learning model prediction based on historical Altman Z-Score data. Distressed = near-bankrupt classification." />
+          tooltip="Ground-truth supervision label derived from Modified EV-Altman Z (Z ≤ 1.81) and verified Chapter 11 filings, distinct from the GNN Probability of Default next to it." />
         <MetricCard label="Probability of Default"
           value={`${(pd * 100).toFixed(2)}%`}
           tone={tier === 'High' ? 'bad' : tier === 'Medium' ? 'neutral' : 'good'}
@@ -324,7 +324,8 @@ function RelGroup({ relType, items }) {
 
 function ConnItem({ node }) {
   const pd      = node.pd ?? 0;
-  const pdColor = pd >= 0.5 ? '#dc2626' : pd >= 0.2 ? '#d97706' : '#059669';
+  const tier    = node.risk_tier || (pd >= 0.05 ? 'High' : pd >= 0.015 ? 'Medium' : 'Low');
+  const pdColor = tier === 'High' ? '#dc2626' : tier === 'Medium' ? '#d97706' : '#059669';
   return (
     <li className="cd-conn-item">
       <span className="cd-conn-item__name" title={node.name}>{node.name}</span>

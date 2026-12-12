@@ -59,15 +59,15 @@ $$\mathcal{G} = (\mathcal{V}, \mathcal{E}, \mathbf{X}, \mathbf{W})$$
                                        ▼
 ┌─────────────────────────────────────────────────────────────────────────────┐
 │                  2. FEATURE ENGINEERING & LEAKAGE PROOF                     │
-│   • 8 Financial Accounting Ratios + 4 Topological Centrality Metrics       │
+│   • 8 USD Financial Ratios + 6 Topological Centralities + 8 Missingness Flags│
 │   • Strict Exclusion of Altman Z-Score & Target Label (Prevents Leakage)   │
 └──────────────────────────────────────┬──────────────────────────────────────┘
                                        │
                                        ▼
 ┌─────────────────────────────────────────────────────────────────────────────┐
-│                3. GRAPH NEURAL NETWORK (SupplyChainGNN)                     │
-│   • 2-Layer Weighted GCNConv Architecture with Graph Laplacian Normalization│
-│   • Inverse Class Frequency Weighting (10.3% Distressed vs. 89.7% Healthy) │
+│                3. GRAPH NEURAL NETWORK (SupplyChainRGCN)                    │
+│   • 2-Layer Relational RGCNConv Architecture across 6 Edge Channels        │
+│   • Fold-Level Inverse Class Weighting (18.10% Distressed vs. 81.90% Safe)  │
 │   • Predicts Calibrated Baseline Probability of Default (PD_i)             │
 └──────────────────────────────────────┬──────────────────────────────────────┘
                                        │
@@ -129,15 +129,15 @@ By strictly enforcing $Z_i \notin \mathbf{X}$ and $y_i \notin \mathbf{X}$, the n
 
 ---
 
-### 2.3 The 12 Non-Leaking Node Features
+### 2.3 The 22 Non-Leaking Node Features
 
 Grounded in the hybrid methodology of **Mojdehi, Amiri, and Haddadi (IEEE Access, 2025)**, the node feature matrix $\mathbf{X} \in \mathbb{R}^{116 \times 22}$ integrates 14 continuous USD/ratio/centrality predictors (incl. `upstream_pagerank` & `upstream_eigenvector_centrality`) with 8 missingness-aware `0/1` flags:
 
 | Dimension | Variable Name | Category | Mathematical Definition & Economic Significance | Methodological Origin |
 |:---:|---|---|---|---|
-| $x_{i,1}$ | `revenue` | Scale | Annual corporate top-line revenue ($B USD). Operating scale buffer. | Corporate Scale Baseline |
-| $x_{i,2}$ | `total_debt` | Leverage | Total contractual financial debt ($B USD). Absolute solvency claim. | Balance Sheet Solvency |
-| $x_{i,3}$ | `market_cap` | Valuation | Equity market capitalization ($B USD). Market-implied solvency cushion. | Equity Buffer (Merton, 1974) |
+| $x_{i,1}$ | `revenue` | Scale | Signed-`log1p` annual corporate top-line revenue (USD). Operating scale buffer. | Corporate Scale Baseline |
+| $x_{i,2}$ | `total_debt` | Leverage | Signed-`log1p` total contractual financial debt (USD). Absolute solvency claim. | Balance Sheet Solvency |
+| $x_{i,3}$ | `market_cap` | Valuation | Signed-`log1p` equity market capitalization (USD). Market-implied solvency cushion. | Equity Buffer (Merton, 1974) |
 | $x_{i,4}$ | `current_ratio` | Liquidity | $\frac{\text{Current Assets}_i}{\text{Current Liabilities}_i}$; immediate working capital coverage. | Working Capital Coverage |
 | $x_{i,5}$ | `debt_to_equity` | Solvency | $\frac{\text{Total Debt}_i}{\text{Total Equity}_i}$; financial leverage risk multiplier. | Leverage Benchmark |
 | $x_{i,6}$ | `profit_margin` | Profitability | $\frac{\text{Net Income}_i}{\text{Revenue}_i}$; bottom-line efficiency and operational margin. | Operating Efficiency |
@@ -146,10 +146,13 @@ Grounded in the hybrid methodology of **Mojdehi, Amiri, and Haddadi (IEEE Access
 | $x_{i,9}$ | `betweenness_centrality` | Topology | $C_B(v_i) = \sum_{s \neq i \neq t} \frac{\sigma_{st}(v_i)}{\sigma_{st}}$; supply chain chokepoint intensity. | Mojdehi et al. (IEEE Access, 2025) |
 | $x_{i,10}$ | `eigenvector_centrality` | Topology | $\mathbf{A}^T \mathbf{x} = \lambda_{\max} \mathbf{x}$; connectivity to major core industrial clusters. | Mojdehi et al. (IEEE Access, 2025) |
 | $x_{i,11}$ | `pagerank` | Topology | $P(v_i) = \frac{1-d}{N} + d \sum_{j \in \mathcal{N}^{\text{in}}(i)} \frac{P(v_j)}{d_j^{\text{out}}}$; recursive prestige / importance. | Mojdehi et al. (IEEE Access, 2025) |
-| $x_{i,12}$ | `clustering_coefficient` | Topology | $C_i = \frac{2 e_i}{k_i(k_i - 1)}$; local supplier redundancy and mutual dependency density. | Mojdehi et al. (IEEE Access, 2025) |
+| $x_{i,12}$ | `upstream_pagerank` | Topology | Weighted PageRank computed on `G.reverse()` highlighting upstream Tier-2 bottlenecks. | Battiston et al. (2012) |
+| $x_{i,13}$ | `upstream_eigenvector_centrality` | Topology | Weighted eigenvector centrality on `G.reverse()` measuring upstream structural reach. | Battiston et al. (2012) |
+| $x_{i,14}$ | `clustering_coefficient` | Topology | $C_i = \frac{2 e_i}{k_i(k_i - 1)}$; local supplier redundancy and mutual dependency density. | Mojdehi et al. (IEEE Access, 2025) |
+| $x_{i,15\text{–}22}$ | `*_imputed` (`8` flags) | Missingness | Binary `0/1` missingness indicators across the 8 financial ratios (unscaled). | Institutional Credit Practice |
 
 #### Preprocessing & Normalization
-Features are standardized using parameters fitted strictly on the 80% training partition ($|\mathcal{V}_{\text{train}}| = 139$, $|\mathcal{V}_{\text{test}}| = 35$):
+The 14 continuous features are standardized strictly inside each training fold of the shared **5-fold `StratifiedGroupKFold`** splits ($N = 116$, clustered by controlling corporate ownership), leaving the 8 binary `*_imputed` flags unscaled:
 $$\tilde{x}_{i, k} = \frac{x_{i, k} - \mu_{k, \text{train}}}{\sigma_{k, \text{train}} + \epsilon}, \quad \epsilon = 10^{-8}$$
 
 ---
@@ -159,7 +162,7 @@ Synthesizing the multi-relational enterprise edge weighting of **Liu (ACM AIDF, 
 $$C^*_{ij} = \frac{\ln(1 + C_{ij})}{\max_{(u,v)} \ln(1 + C_{uv})} \in [0, 1]$$
 $$S_{ij} = \text{confidence}_{ij} + 1.0 \times \left(\frac{\text{Ownership}_{ij}}{100.0}\right) + 0.5 \times C^*_{ij}$$
 $$\tilde{S}_{ij} = S_{ij} \times \exp\left(-0.20 \times (2025 - \text{year}_{ij})\right)$$
-$$w_{ij} = \frac{\tilde{S}_{ij} - \min(\tilde{S})}{\max(\tilde{S}) - \min(\tilde{S})}$$
+$$w_{ij} = \frac{\tilde{S}_{ij}}{\max_{(u,v)}(\tilde{S}_{uv})} \in (0, 1]$$
 
 - **Logarithmic Compression:** Prevents multi-billion dollar OEM contracts from numerically overwhelming smaller critical component links.
 - **Heuristic Exponential Recency Decay:** $\exp(-0.20 \times \Delta t)$ around reference year $2025$ discounts older relationship disclosures (max-normalized rather than min-max subtracted so active 2018 semiconductor links retain $w_{ij} > 0.11$).
@@ -180,7 +183,7 @@ $$\lambda_i(\mathbf{\tilde{P}}) \in (-1, 1], \quad \forall i \in \{1, \dots, N\}
 
 ---
 
-### 2.6 Layer-by-Layer Forward Pass of `SupplyChainGNN`
+### 2.6 Layer-by-Layer Forward Pass of `SupplyChainRGCN`
 Implemented in `model/gnn_model.py`:
 $$\mathbf{H}^{(0)} = \mathbf{X} \in \mathbb{R}^{116 \times 22}$$
 $$\mathbf{H}^{(1)} = \operatorname{ReLU}\!\left(\operatorname{LayerNorm}(\mathbf{H}^{(0)} \mathbf{W}_{\text{in}} + \mathbf{b}_{\text{in}})\right) \in \mathbb{R}^{116 \times 64}$$
@@ -232,7 +235,7 @@ Under the Basel Foundation Internal Ratings-Based (F-IRB) framework:
 ---
 
 ### 3.4 Systemic Risk Contribution (SRC)
-When the shocked graph $\mathcal{G}'$ is evaluated through the trained GNN, counterparty default probabilities shift to $\mathbf{PD}' = \text{GNN}(\mathcal{G}')$. For each surviving obligor $v_i \in \mathcal{V} \setminus \{v_k\}$:
+Baseline default probabilities $\mathbf{PD}$ are produced by the calibrated `SupplyChainRGCN` model. When a shock is applied ($\mathcal{G}'$), structural distress states $h_i \in [0, 1]$ propagate across up to 6 hops via the decoupled monotonic **DebtRank** kernel (`propagate_debtrank` in `simulation/stress_test.py`) incorporating physical supply redundancy, Jacobson–von Schedvin AR write-downs, and ownership impairment, yielding strictly non-decreasing shocked probabilities $\mathbf{PD}'$ ($\Delta \text{PD}_i = \text{PD}'_i - \text{PD}_i \ge 0$). For each surviving obligor $v_i \in \mathcal{V} \setminus \{v_k\}$:
 $$\Delta \text{PD}_i = \text{PD}'_i - \text{PD}_i \ge 0$$
 $$\Delta \text{EL}_i = \Delta \text{PD}_i \times \text{LGD} \times \text{EAD}_i = \Delta \text{PD}_i \times 0.40 \times \left(\frac{55}{365} \cdot \text{Revenue}_i\right)$$
 
@@ -320,7 +323,7 @@ $$\boxed{\text{SRC}(v_k) = \sum_{i \in \mathcal{V} \setminus \{v_k\}} \Delta \te
 |---|---|---|
 | **Private Subsidiary Opacity** | Private entities (e.g., Bosch GmbH) do not publish SEC 10-K filings. | Consolidated parent imputation heuristics, segmental disclosures, and robust missing value badges (`safe_float` parser). |
 | **Missing Reporting Lines** | Inconsistent disclosures for interest coverage across foreign entities. | Defensive feature pruning: `interest_coverage` explicitly excluded from $\mathbf{X}$ to prevent biased zero-imputation. |
-| **Isotropic GCN Convolutions** | Standard GCN aggregates neighbor messages using degree-based normalization. | Formulated continuous edge weights $w_{ij}$ with exponential time decay; planned upgrade to Graph Attention Networks (GAT). |
+| **Relational Message Passing** | Homogeneous GCN ignores edge channel semantics (supply vs. trade credit vs. equity). | Implemented 6-relation `SupplyChainRGCN` (`RGCNConv`) with `w_ij`-weighted DebtRank propagation; Graph Attention (GAT) remains a planned future upgrade. |
 | **Static Network Snapshot** | Supply contracts represent a consolidated multi-year snapshot. | Exponential decay factor $\exp(-0.20 \times \Delta t)$ systematically penalizes aged relationship disclosures. |
 
 ---
@@ -335,7 +338,7 @@ $$\boxed{\text{SRC}(v_k) = \sum_{i \in \mathcal{V} \setminus \{v_k\}} \Delta \te
 
 1. **Industrial Credit Risk is Non-Local:** Corporate solvency is governed by supply chain graph topology rather than isolated balance sheet ratios alone.
 2. **Leakage-Free Architecture is Mandatory:** Excluding the target label and Altman Z-score from input features is mathematically required to force true structural learning.
-3. **Upstream Bottlenecks Dominate Systemic Risk:** Small specialized component producers (semiconductors, battery minerals) generate massive systemic losses (\$25B–\$51B), whereas massive captive financing subsidiaries generate zero operational contagion.
+3. **Upstream Bottlenecks Dominate Systemic Risk:** Small specialized component producers (semiconductors, battery minerals) generate massive systemic losses (\$2.50B–\$6.69B across top bottlenecks), whereas single-source exposure concentration amplifies portfolio Expected Loss far beyond standalone obligor scale.
 4. **Supplier Redundancy Buffers Contagion:** Multi-sourcing critical components (as demonstrated by Tesla's battery contracts) provides proven topological immunization against counterparty default.
 
 ---

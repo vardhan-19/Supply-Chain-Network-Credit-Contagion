@@ -230,7 +230,8 @@ Supply-Chain-Network-Credit-Contagion/
 │   ├── test_simulation.py       # Stress testing & risk calculation tests
 │   └── test_graph.py            # Graph construction and centrality tests
 └── docs/
-    └── SCNCC_Project_Report.pdf # Academic monograph (PDF)
+    ├── SCNCC_Project_Report.pdf         # Technical project report (PDF)
+    └── SCNCC_Complete_Documentation.pdf # Complete project guide & interview playbook (PDF)
 ```
 
 ---

@@ -111,7 +111,7 @@ function AboutPage({ onClose }) {
               title: 'Shock Simulation',
               points: [
                 'SCR-NR (Node Default) & SCR-ER (Edge Severance)',
-                'Topological shock → GNN re-predicts counterparty PDs',
+                'Topological shock → 6-hop DebtRank propagates counterparty PDs',
                 'Calculates Basel EAD & Systemic Loss Increase (Δ EL)',
                 'Contagion depth & affected counterparties surfaced in UI',
               ],
@@ -138,7 +138,7 @@ function AboutPage({ onClose }) {
 
           <div className="about-card">
             <div className="about-card__eyebrow">Credit Risk</div>
-            <h2 className="about-card__heading">Node Features Used (12 Dimensions)</h2>
+            <h2 className="about-card__heading">Core Node Features (22D Model Input)</h2>
             <div className="about-feature-grid">
               {[
                 { name: 'Annual Revenue', desc: 'Total annual operational turnover in USD (Basel EAD proxy base)' },
@@ -166,28 +166,28 @@ function AboutPage({ onClose }) {
             <div className="about-card__eyebrow">Risk Tiers</div>
             <h2 className="about-card__heading">Probability of Default</h2>
             <p className="about-card__text">
-              The GNN outputs a PD score per node. Tiers follow Basel-inspired thresholds:
+              The GNN outputs a calibrated Through-the-Cycle (TTC) 1Y PD per node. Tiers follow Basel-aligned thresholds:
             </p>
             <div className="about-tier-list">
               <div className="about-tier about-tier--high">
                 <div className="about-tier__dot" />
                 <div>
-                  <div className="about-tier__label">High Risk — PD ≥ 0.50</div>
-                  <div className="about-tier__desc">Imminent default risk. These nodes are contagion flashpoints — simulating their failure causes the largest downstream cascade.</div>
+                  <div className="about-tier__label">High Risk — PD ≥ 0.05 (≥ 5.0% TTC)</div>
+                  <div className="about-tier__desc">Elevated / speculative default risk tier. Key contagion flashpoints in structural stress testing.</div>
                 </div>
               </div>
               <div className="about-tier about-tier--medium">
                 <div className="about-tier__dot" />
                 <div>
-                  <div className="about-tier__label">Medium Risk — PD 0.20–0.49</div>
-                  <div className="about-tier__desc">Under financial stress. Vulnerable to a second-order shock from a High-Risk neighbour defaulting.</div>
+                  <div className="about-tier__label">Medium Risk — PD 0.015–0.049 (1.5%–5.0%)</div>
+                  <div className="about-tier__desc">Watchlist tier under elevated credit stress, sensitive to upstream supply or credit disruptions.</div>
                 </div>
               </div>
               <div className="about-tier about-tier--low">
                 <div className="about-tier__dot" />
                 <div>
-                  <div className="about-tier__label">Low Risk — PD &lt; 0.20</div>
-                  <div className="about-tier__desc">Financially stable. May still be operationally impacted (supply disruption) even without credit loss.</div>
+                  <div className="about-tier__label">Low Risk — PD &lt; 0.015 (&lt; 1.5% IG)</div>
+                  <div className="about-tier__desc">Investment-grade baseline. May still transmit or absorb operational supply disruptions during shocks.</div>
                 </div>
               </div>
             </div>
@@ -319,7 +319,7 @@ function AboutPage({ onClose }) {
           {[
             { layer: 'Graph ML',   items: ['PyTorch Geometric', 'RGCNConv', 'NetworkX', 'scikit-learn'] },
             { layer: 'Backend',    items: ['FastAPI', 'Python 3.11', 'Uvicorn', 'Pydantic'] },
-            { layer: 'Frontend',   items: ['React 18', 'D3-force', 'react-force-graph-2d', 'Vite'] },
+            { layer: 'Frontend',   items: ['React 19', 'D3-force', 'react-force-graph-2d', 'Vite'] },
             { layer: 'Data Layer', items: ['Pandas', 'CSV / JSON', 'SEC EDGAR API', 'NLP (spaCy)'] },
           ].map(({ layer, items }) => (
             <div className="about-tech-block" key={layer}>

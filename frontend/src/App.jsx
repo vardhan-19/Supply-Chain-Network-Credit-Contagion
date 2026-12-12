@@ -264,7 +264,7 @@ function App() {
     let high = 0, medium = 0, low = 0;
     graphData.nodes.forEach(n => {
       const pd   = n.pd ?? 0;
-      const tier = n.risk_tier || (pd >= 0.5 ? 'High' : pd >= 0.2 ? 'Medium' : 'Low');
+      const tier = n.risk_tier || (pd >= 0.05 ? 'High' : pd >= 0.015 ? 'Medium' : 'Low');
       if (tier === 'High') high++;
       else if (tier === 'Medium') medium++;
       else low++;
@@ -532,7 +532,7 @@ function App() {
                 Connected
               </div>
               <div className="status-bar__item">
-                GNN Model: GCNConv(12→64→64→32→2)
+                GNN Model: SupplyChainRGCN (22→64→64→32→2)
               </div>
             </div>
             <div className="status-bar__right">
